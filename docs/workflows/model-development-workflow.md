@@ -54,24 +54,21 @@ flowchart TD
 
     N1 --> O1("Select Category Model")
     N2 --> O2("Select Priority Model")
-    N3 --> O3("Select Subdomain Model")
 
-    O1 --> P("Final Evaluation on Untouched Test Set<br/>Including Hierarchical Subdomain Evaluation")
+    O1 --> H1("Predicted Category")
+    H1 --> H2("Subdomain Candidate Filtering<br/>Based on Predicted Category")
+    H2 --> H3("Restricted Subdomain Prediction<br/>Only Allowed Classes")
+
+    N3 --> H3
+    N3 --> O3("Select Subdomain Model")
+    H3 --> O3
+
+    O1 --> P("Final Evaluation on Untouched Test Set")
     O2 --> P
     O3 --> P
 
     P --> Q("Deploy Selected Models")
-
-    Q --> R1("Category Prediction")
-    R1 --> R2("Subdomain Candidate Filtering<br/>Based on Predicted Category")
-    R2 --> R3("Restricted Subdomain Prediction<br/>Only Allowed Classes")
-
-    Q --> R4("Independent Priority Prediction")
-
-    R3 --> S("Final Ticket Classification<br/>Category / Subdomain / Priority")
-    R4 --> S
-
-    S --> T("Department Routing Logic<br/>Based on Category<br/>Business Rules - No Separate Model")
+    Q --> R("Department Routing Logic<br/>Business Rules - No Separate Model")
 
     classDef data fill:#DCEAFE,stroke:#3976B9,color:#17365D
     classDef classical fill:#DDF3E4,stroke:#32945B,color:#174D2C
@@ -82,6 +79,6 @@ flowchart TD
     class A,B,C,D,E data
     class F,F1,F2,F3,F4,F5,G,H,I,J,J1,J2,J3 classical
     class K,L,M,M1,M2,M3 deep
-    class N1,N2,N3,O1,O2,O3,P decision
-    class Q,R1,R2,R3,R4,S,T output
+    class N1,N2,N3,O1,O2,O3,H1,H2,H3 decision
+    class P,Q,R output
 ```
