@@ -33,13 +33,15 @@ flowchart TD
 
     J --> J1("Category Classifier")
     J --> J2("Priority Classifier")
+    J --> J3("Subdomain Classifier")
 
     D --> K("Pretrained Language Model")
-    K --> L("Shared Transformer Encoder<br/>+ 2 Task-Specific Classification Heads")
+    K --> L("Shared Transformer Encoder<br/>+ 3 Task-Specific Classification Heads")
     L --> M("Joint Multi-Task Fine-Tuning")
 
     M --> M1("Category Head")
     M --> M2("Priority Head")
+    M --> M3("Subdomain Head")
 
     J1 --> N1("Category Model Comparison")
     M1 --> N1
@@ -47,14 +49,29 @@ flowchart TD
     J2 --> N2("Priority Model Comparison")
     M2 --> N2
 
+    J3 --> N3("Subdomain Model Comparison")
+    M3 --> N3
+
     N1 --> O1("Select Category Model")
     N2 --> O2("Select Priority Model")
+    N3 --> O3("Select Subdomain Model")
 
-    O1 --> P("Final Evaluation on Untouched Test Set")
+    O1 --> P("Final Evaluation on Untouched Test Set<br/>Including Hierarchical Subdomain Evaluation")
     O2 --> P
+    O3 --> P
 
     P --> Q("Deploy Selected Models")
-    Q --> R("Department Routing Logic<br/>Business Rules - No Separate Model")
+
+    Q --> R1("Category Prediction")
+    R1 --> R2("Subdomain Candidate Filtering<br/>Based on Predicted Category")
+    R2 --> R3("Restricted Subdomain Prediction<br/>Only Allowed Classes")
+
+    Q --> R4("Independent Priority Prediction")
+
+    R3 --> S("Final Ticket Classification<br/>Category / Subdomain / Priority")
+    R4 --> S
+
+    S --> T("Department Routing Logic<br/>Based on Category<br/>Business Rules - No Separate Model")
 
     classDef data fill:#DCEAFE,stroke:#3976B9,color:#17365D
     classDef classical fill:#DDF3E4,stroke:#32945B,color:#174D2C
@@ -63,8 +80,8 @@ flowchart TD
     classDef output fill:#D9F0EA,stroke:#278A70,color:#164B3D
 
     class A,B,C,D,E data
-    class F,F1,F2,F3,F4,F5,G,H,I,J,J1,J2 classical
-    class K,L,M,M1,M2 deep
-    class N1,N2,O1,O2 decision
-    class P,Q,R output
+    class F,F1,F2,F3,F4,F5,G,H,I,J,J1,J2,J3 classical
+    class K,L,M,M1,M2,M3 deep
+    class N1,N2,N3,O1,O2,O3,P decision
+    class Q,R1,R2,R3,R4,S,T output
 ```
