@@ -4,7 +4,7 @@ The following workflow illustrates the end-to-end process of developing and eval
 
 ```mermaid
 flowchart TD
-    A("Labeled Support Tickets Dataset<br/>Category / Subdomain / Priority Labels")
+    A("Labeled Support Tickets Dataset<br/>Subdomain / Priority Labels")
     B("Exploratory Data Analysis")
     C("Deterministic Preprocessing")
     D("Train / Validation / Test Split")
@@ -51,41 +51,27 @@ flowchart TD
 
     I --> J("Classical ML Development<br/>Initial Training on Representative Sample")
 
-    J --> J1("Category Classifier")
     J --> J2("Priority Classifier")
     J --> J3("Subdomain Classifier")
 
     %% Transformer Experimentation
     K("Pretrained Language Model")
-    K --> L("Shared Transformer Encoder<br/>+ 3 Task-Specific Classification Heads")
+    K --> L("Shared Transformer Encoder<br/>+ 2 Task-Specific Classification Heads")
     E2 --> M("Joint Multi-Task Fine-Tuning<br/>On Training Fold")
     L --> M
 
-    M --> M1("Category Head")
     M --> M2("Priority Head")
     M --> M3("Subdomain Head")
 
     %% Model Comparison
-    J1 --> N1("Category Model Comparison")
-    M1 --> N1
-
     J2 --> N2("Priority Model Comparison")
     M2 --> N2
 
-    J3 --> N3("Subdomain Model Comparison<br/>Before Masking")
+    J3 --> N3("Subdomain Model Comparison")
     M3 --> N3
 
-    N1 --> O1("Select Category Model")
     N2 --> O2("Select Priority Model")
-
-    %% Hierarchical Subdomain Selection
-    O1 --> H1("Out-of-Fold Predicted Category")
-    H1 --> H2("Subdomain Candidate Filtering<br/>Based on Predicted Category")
-    H2 --> H3("Restricted Subdomain Prediction<br/>Only Allowed Classes")
-
-    N3 --> H3
     N3 --> O3("Select Subdomain Model")
-    H3 --> O3
 
     %% Final Training Branch
     D --> FULL("Full Training Data<br/>Training + Validation")
@@ -96,8 +82,7 @@ flowchart TD
 
     FR --> TRAIN_DATA("Transformed Training Data<br/>Final Development Features")
 
-    O1 --> R("Final Training of Selected Models")
-    O2 --> R
+    O2 --> R("Final Training of Selected Models")
     O3 --> R
     TRAIN_DATA --> R
 
@@ -117,7 +102,7 @@ flowchart TD
     TEST_DATA --> P
 
     P --> Q("Deploy Selected Models")
-    Q --> S("Department Routing Logic<br/>Business Rules - No Separate Model")
+    Q --> S("Department Routing Logic<br/>Subdomain-to-Department Mapping<br/>Business Rules - No Separate Model")
 
     %% Styling
     classDef data fill:#DCEAFE,stroke:#3976B9,color:#17365D
@@ -127,8 +112,8 @@ flowchart TD
     classDef output fill:#D9F0EA,stroke:#278A70,color:#164B3D
 
     class A,B,C,D,E,E1,E2,FULL,FT,FR,TRAIN_DATA,TEST,TP,TR,TEST_DATA data
-    class F,F1,F2,F3,F4,F5,G1,G2,G3,H,I,J,J1,J2,J3 classical
-    class K,L,M,M1,M2,M3 deep
-    class N1,N2,N3,O1,O2,O3,H1,H2,H3 decision
+    class F,F1,F2,F3,F4,F5,G1,G2,G3,H,I,J,J2,J3 classical
+    class K,L,M,M2,M3 deep
+    class N2,N3,O2,O3 decision
     class R,P,Q,S output
 ```
